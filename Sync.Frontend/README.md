@@ -13,7 +13,7 @@
 
 ## 环境要求
 
-- Node.js ^20.19.0 或 >=22.12.0
+- Node.js ^22.22.0 或 >=24.11.0
 - pnpm 10.27.0（与 package.json 中的 packageManager 保持一致）
 
 ## 安装 pnpm
