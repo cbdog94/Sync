@@ -13,7 +13,7 @@
 
 ## 环境要求
 
-- Node.js ^20.19.0 或 >=22.12.0
+- Node.js ^22.22.0 或 >=24.11.0
 - pnpm 10.27.0（与 package.json 中的 packageManager 保持一致）
 
 ## 安装 pnpm
@@ -56,15 +56,20 @@ pnpm type-check
 
 ## 更新依赖
 
-当前 `vue-tsc` 尚不兼容 TypeScript 7，请保留 TypeScript 6。
+使用 TypeScript 7 原生编译器（`tsc`），同时通过 `typescript` 别名保留
+`@typescript/typescript6` 兼容 API，供 `vue-tsc` 使用。`pnpm type-check`
+和 `pnpm build` 仍使用 `vue-tsc` 检查 Vue 单文件组件。
 
 ```bash
-# 交互式升级
-pnpm up -i --latest
+# 更新当前版本范围内的依赖（保留 TypeScript 兼容别名，避免预发布版本）
+pnpm update
 
-# 或直接升级所有
-pnpm update --latest
-pnpm update typescript@^6.0.3
+# 验证锁文件、编译器和构建
+pnpm install --frozen-lockfile
+pnpm exec tsc --version
+pnpm exec tsc --noEmit
+pnpm type-check
+pnpm build
 ```
 
 ## 项目结构
